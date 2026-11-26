@@ -64,8 +64,9 @@
    '(0blayout amx ansible auctex browse-at-remote cider clay clojure-mode clojure-ts-mode colorful-mode company-terraform
               ct deadgrep dockerfile-mode dumb-jump eca envrc exec-path-from-shell expand-region find-file-in-repository
               flx-ido flycheck-tip flymake-hadolint git-gutter-fringe grip-mode highlight-parentheses highlight-symbol
-              ido-completing-read+ iedit jinja2-mode lsp-mode lsp-ui magit multiple-cursors paredit rainbow-delimiters
-              sqlformat swift-mode systemd terraform-mode treesit-fold uniline wgrep wgrep-deadgrep yaml-mode))
+              ido-completing-read+ iedit jinja2-mode lsp-mode lsp-ui magit mixed-pitch multiple-cursors olivetti paredit
+              rainbow-delimiters sqlformat swift-mode systemd terraform-mode treesit-fold uniline wgrep wgrep-deadgrep
+              yaml-mode))
  '(ring-bell-function 'ignore)
  '(safe-local-variable-directories '("/Users/kmkoskin/work/proj-endor/backend/"))
  '(safe-local-variable-values
@@ -367,7 +368,9 @@
   :hook ((clojure-mode . lsp)
          (clojurec-mode . lsp)
          (clojurescript-mode . lsp)
-         (clojure-ts-mode . lsp))
+         (clojure-ts-mode . lsp)
+         (typescript-ts-mode . lsp)
+         (tsx-ts-mode . lsp))
   :config
   (add-to-list 'lsp-disabled-clients 'semgrep-ls)
   (dolist (m '(clojure-mode
@@ -379,9 +382,8 @@
                clojure-ts-clojurescript-mode))
     (add-to-list 'lsp-language-id-configuration `(,m . "clojure")))
   (with-eval-after-load 'lsp-ui
-    (progn
-      (define-key lsp-ui-mode-map [remap xref-find-definitions] #'lsp-ui-peek-find-definitions)
-      (define-key lsp-ui-mode-map [remap xref-find-references] #'lsp-ui-peek-find-references)))
+    (define-key lsp-ui-mode-map [remap xref-find-definitions] #'lsp-ui-peek-find-definitions)
+    (define-key lsp-ui-mode-map [remap xref-find-references] #'lsp-ui-peek-find-references))
   (global-set-key (kbd "M-+") 'lsp-ui-peek-find-references))
 
 ;; (setq gptel-model 'claude-sonnet-4-20250514
@@ -525,7 +527,7 @@
 ;;   :straight (treesit-fold :type git :host github :repo "emacs-tree-sitter/treesit-fold"))
 
 (use-package treesit-fold
-  :hook (clojure-ts-mode . treesit-fold-mode)
+  :hook ((clojure-ts-mode typescript-ts-mode tsx-ts-mode) . treesit-fold-mode)
   :config
   ;; treesit-fold matches major-mode exactly, so derived modes need their own entries
   (dolist (m '(clojure-ts-clojurescript-mode clojure-ts-clojurec-mode))
@@ -540,9 +542,14 @@
         ("C-c z O"   . treesit-fold-open-recursively)
         ("C-c z R"   . treesit-fold-open-all)))
 
-(use-package eca
-  :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest))
+;; (use-package eca
+;;   :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest))
 
 (use-package zig-ts-mode
   :vc (:url "https://codeberg.org/meow_king/zig-ts-mode"
             :rev :newest))
+
+;; Markdown
+
+(add-to-list 'load-path (expand-file-name "~/dotfiles/emacs/lisp"))
+(require 'km-markdown-view)

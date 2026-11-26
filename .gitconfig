@@ -20,6 +20,8 @@
   # `git diff` with difftastic.
   dft = -c diff.external=difft diff
 
+  dshow = !git -c diff.external=difft show --ext-diff
+  ddiff = !git -c diff.external=difft diff --ext-diff
 
 [core]
   editor = emacsclient

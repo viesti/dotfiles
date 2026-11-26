@@ -1,5 +1,5 @@
 {:paths ["src"]
- :deps {org.clojure/clojure {:mvn/version "1.12.4"}}
+ :deps {org.clojure/clojure {:mvn/version "1.12.7"}}
  :aliases {:user/xforms {:extra-deps {net.cgrand/xforms {:mvn/version "0.19.6"}}}
 
            :user/stacktracer {:extra-deps {athos/stacktracer {:git/url "git@github.com:athos/stacktracer.git"
@@ -24,7 +24,7 @@
 
            :user/repl
            {:extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}
-                         cider/cider-nrepl {:mvn/version "0.63.1"}
+                         cider/cider-nrepl {:mvn/version "0.64.0"}
 
                          com.bhauman/rebel-readline {:mvn/version "0.1.11"}
 
@@ -73,7 +73,7 @@
 
            :user/ml {:extra-deps {scicloj/scicloj.ml {:mvn/version "0.3"}}}
 
-           :user/cider {:extra-deps {cider/cider-nrepl {:mvn/version "0.63.1"}}}
+           :user/cider {:extra-deps {cider/cider-nrepl {:mvn/version "0.64.0"}}}
 
            :nrebel {:extra-deps {com.bhauman/rebel-readline-nrepl {:mvn/version "0.1.11"}}
                     :exec-fn rebel-readline.nrepl/connect
@@ -88,10 +88,10 @@
                            :main-opts ["-m" "antq.core"]}
 
            :cli/repl   {:extra-deps {io.github.clojure/clojure-cli.repl-server {:mvn/version "0.2.2"}
-                                     cider/cider-nrepl {:mvn/version "0.63.1"}}
+                                     cider/cider-nrepl {:mvn/version "0.64.0"}}
                         :main-opts ["-m" "clojure-cli.repl.server" "repl"]}
            :cli/serve  {:extra-deps {io.github.clojure/clojure-cli.repl-server {:mvn/version "0.2.2"}
-                                     cider/cider-nrepl {:mvn/version "0.63.1"}}
+                                     cider/cider-nrepl {:mvn/version "0.64.0"}}
                         :main-opts ["-m" "clojure-cli.repl.server"]}
            :cli/attach {:replace-paths []
                         :replace-deps {io.github.clojure/clojure-cli.repl-client {:mvn/version "0.2.2"}}
