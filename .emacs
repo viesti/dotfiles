@@ -66,7 +66,7 @@
               flx-ido flycheck-tip flymake-hadolint git-gutter-fringe grip-mode highlight-parentheses highlight-symbol
               ido-completing-read+ iedit jinja2-mode lsp-mode lsp-ui magit mixed-pitch multiple-cursors olivetti paredit
               rainbow-delimiters sqlformat swift-mode systemd terraform-mode treesit-fold uniline wgrep wgrep-deadgrep
-              yaml-mode))
+              yaml-mode scad-mode))
  '(ring-bell-function 'ignore)
  '(safe-local-variable-directories '("/Users/kmkoskin/work/proj-endor/backend/"))
  '(safe-local-variable-values
