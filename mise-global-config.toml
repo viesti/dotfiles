@@ -1,0 +1,7 @@
+[tools]
+java = "27"
+terraform = "1.16.6"
+terraform-ls = "0.39.0"
+tflint = "0.64.0"
+node = "26.12.1"
+gcloud = "556.0.0"

@@ -63,10 +63,10 @@
  '(package-selected-packages
    '(0blayout amx ansible auctex browse-at-remote cider clay clojure-mode clojure-ts-mode colorful-mode company-terraform
               ct deadgrep dockerfile-mode dumb-jump eca envrc exec-path-from-shell expand-region find-file-in-repository
-              flx-ido flycheck-tip flymake-hadolint git-gutter-fringe grip-mode highlight-parentheses highlight-symbol
-              ido-completing-read+ iedit jinja2-mode lsp-mode lsp-ui magit mixed-pitch multiple-cursors olivetti paredit
-              rainbow-delimiters sqlformat swift-mode systemd terraform-mode treesit-fold uniline wgrep wgrep-deadgrep
-              yaml-mode scad-mode))
+              flx-ido flycheck-tip flymake-hadolint ghostel git-gutter-fringe grip-mode highlight-parentheses
+              highlight-symbol ido-completing-read+ iedit jinja2-mode lsp-mode lsp-ui magit mixed-pitch multiple-cursors
+              olivetti paredit rainbow-delimiters sqlformat swift-mode systemd terraform-mode treesit-fold uniline wgrep
+              wgrep-deadgrep yaml-mode))
  '(ring-bell-function 'ignore)
  '(safe-local-variable-directories '("/Users/kmkoskin/work/proj-endor/backend/"))
  '(safe-local-variable-values
@@ -553,3 +553,20 @@
 
 (add-to-list 'load-path (expand-file-name "~/dotfiles/emacs/lisp"))
 (require 'km-markdown-view)
+
+(use-package ghostel
+  :ensure t
+  :bind (:map ghostel-mode-map
+              ("C-k" . my/ghostel-send-C-k-and-kill))
+  :hook (ghostel-mode . (lambda () (setq show-trailing-whitespace nil)))
+  :config
+  ;; Emacs 31 dropped `display-line-numbers-exempt-modes', and the global mode
+  ;; turns line numbers on after `ghostel-mode-hook' runs
+  (define-advice display-line-numbers--turn-on (:before-until () ghostel)
+    (derived-mode-p 'ghostel-mode))
+  (defun my/ghostel-send-C-k-and-kill ()
+    "Send `C-k' to ghostel.
+     Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
+    (interactive)
+    (kill-ring-save (point) (line-end-position))
+    (ghostel-send-key "k" "ctrl")))
